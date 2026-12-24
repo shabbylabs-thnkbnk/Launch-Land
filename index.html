@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Launch &amp; Land</title>
+<meta name="claude:search" content="A phone-first two-in-one session ritual for a day trader, in the Desk Assistant pattern: a home screen with two buttons — Springboard to spin up (off the grid to locked in) and Splashdown to wind down (locked in to stepped off) — each opening its own checklist with a back arrow. Springboard: cue, body, read the weather, zoom to the session, reconnect to the plan, go/no-go gate. Splashdown: flatten, grade the process, log the tape, one lesson, body down, step-off seal, plus a copyable session card. Deep green with lime, on brand with the Market Weather Map." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#042e28; --panel:#0b473d; --panel2:#0f5247; --ink:#eaf3f0;
+    --soft:#a9cbc3; --mut:#7fa69d; --rule:#ffffff26;
+    --lime:#d9f2a6; --coral:#ff8a76;
+    --disp:'Inter Tight',Inter,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    color-scheme:dark;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+  .view[hidden]{display:none}
+
+  /* ---------- home ---------- */
+  .home{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+  .home h1{font-family:var(--disp);font-weight:800;font-size:clamp(34px,10vw,48px);margin:0;text-align:center;letter-spacing:-.01em}
+  .home .tag{color:var(--soft);font-size:15.5px;text-align:center;margin:8px 0 0}
+  .cards{display:flex;flex-direction:column;gap:14px;margin:30px 0 0}
+  .mode{border:none;border-radius:20px;padding:28px 18px;text-align:center;cursor:pointer;color:#06302a;font-family:var(--disp);box-shadow:0 10px 30px #0003;transition:transform .12s,filter .12s}
+  .mode:active{transform:scale(.985)} .mode:hover{filter:brightness(1.04)}
+  .mode:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .mode.up{background:linear-gradient(158deg,#e4f6b4,#86cf93)}
+  .mode.down{background:linear-gradient(158deg,#ffd3a6,#ff8a76)}
+  .mode .ic{font-size:22px;line-height:1}
+  .mode .big{font-size:25px;font-weight:800;letter-spacing:.04em;margin-top:8px}
+  .mode .small{font-family:Inter,sans-serif;font-size:13px;font-weight:700;opacity:.72;margin-top:5px}
+  .home .foot2{color:var(--mut);font-size:13px;text-align:center;margin:24px 0 0}
+
+  /* ---------- ritual header ---------- */
+  .rhead{display:flex;gap:13px;align-items:center}
+  .back{flex:none;width:46px;height:46px;border-radius:13px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:21px;cursor:pointer;display:grid;place-items:center}
+  .back:hover{background:var(--panel2)} .back:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .rhead .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  .rhead h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,7vw,34px);margin:.08em 0 0;line-height:1.02}
+  .sub{color:var(--soft);font-size:15px;margin:12px 0 0}
+  .mantra{font-family:var(--mono);font-size:12.5px;color:var(--lime);letter-spacing:.04em;margin-top:13px;background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:9px 12px;text-align:center}
+
+  .prog{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+  .prog .bar{flex:1;height:7px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .prog .fill{height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .25s}
+  .prog .lab{font-family:var(--mono);font-size:12px;color:var(--soft);white-space:nowrap}
+
+  .step{display:flex;gap:13px;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:13px;padding:14px 15px;margin-top:10px;cursor:pointer;transition:border-color .15s,background .15s}
+  .step:hover{background:var(--panel2)}
+  .step:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .step.done{border-left-color:var(--lime)}
+  .step.done .ti{color:var(--soft)}
+  .box{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--soft);display:grid;place-items:center;font:700 13px var(--mono);color:var(--soft);margin-top:1px}
+  .step.done .box{background:var(--lime);border-color:var(--lime);color:#083c34}
+  .bd .top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .ti{font-family:var(--disp);font-weight:700;font-size:17px;line-height:1.15}
+  .time{font-family:var(--mono);font-size:10.5px;color:var(--mut);border:1px solid var(--rule);border-radius:999px;padding:2px 7px}
+  .de{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+  .lk{display:inline-block;margin-top:9px;font:600 13px Inter,sans-serif;color:#083c34;background:var(--lime);border-radius:8px;padding:7px 12px;text-decoration:none}
+
+  .grade{display:flex;gap:7px;margin-top:11px}
+  .gp{flex:1;font:700 12.5px var(--mono);letter-spacing:.02em;border:1px solid var(--rule);border-radius:9px;padding:9px 6px;cursor:pointer;color:var(--soft);background:var(--panel2);text-align:center}
+  .gp.on{background:var(--lime);border-color:var(--lime);color:#083c34}
+  .fld{width:100%;margin-top:10px;background:#09352e;border:1px solid var(--rule);border-radius:9px;color:var(--ink);font:400 14px Inter,sans-serif;padding:10px 11px;resize:vertical}
+  .fld::placeholder{color:var(--mut)}
+  textarea.fld{min-height:84px;line-height:1.45}
+  .flbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:11px 0 -2px}
+
+  .gate{margin-top:16px;background:#0a3f37;border:1px solid var(--rule);border-radius:14px;padding:16px 16px 18px;opacity:.55;transition:opacity .2s}
+  .gate.ready{opacity:1;border-color:var(--lime)}
+  .gate .gh{display:flex;align-items:baseline;gap:9px}
+  .gate h2{font-family:var(--disp);font-weight:700;font-size:18px;margin:0}
+  .gate .gde{margin-top:7px;font-size:13.5px;color:var(--soft)}
+  .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .gbtn{font:700 14px Inter,sans-serif;border:1px solid var(--rule);border-radius:10px;padding:12px 10px;cursor:pointer;color:var(--ink);background:var(--panel2)}
+  .gbtn.green{border-color:var(--lime)} .gbtn.red{border-color:var(--coral)}
+  .gbtn[disabled]{cursor:not-allowed;opacity:.5}
+  .gbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .gfb{margin-top:12px;font-size:14px;border-radius:10px;padding:12px 13px;border-left:3px solid var(--lime);background:var(--panel)}
+  .gfb.red{border-left-color:var(--coral)}
+  .gfb b{color:#fff}
+
+  .foot{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .reset{font:600 13px Inter,sans-serif;color:var(--soft);background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:9px 15px;cursor:pointer}
+  .card{font:700 13px Inter,sans-serif;color:#083c34;background:var(--lime);border:1px solid var(--lime);border-radius:9px;padding:9px 15px;cursor:pointer}
+  .reset:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .note{font-size:12.5px;color:var(--mut);flex:1;min-width:200px}
+  .note b{color:var(--soft)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--lime);color:#083c34;font:700 13px Inter,sans-serif;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#042e28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Launch & Land">
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <section id="home" class="view">
+    <div class="home">
+      <h1>Launch &amp; Land</h1>
+      <p class="tag">Spin up before the bell. Wind down after. One ritual, both ends of the day.</p>
+      <div class="cards">
+        <button class="mode up" data-go="spring">
+          <div class="ic">▲</div><div class="big">SPRINGBOARD</div><div class="small">Spin up — off the grid to locked in</div>
+        </button>
+        <button class="mode down" data-go="splash">
+          <div class="ic">▼</div><div class="big">SPLASHDOWN</div><div class="small">Wind down — locked in to stepped off</div>
+        </button>
+      </div>
+      <p class="foot2">Tap one. Work the list top to bottom.</p>
+    </div>
+  </section>
+  <!-- ritual views mounted here -->
+  <div id="app"></div>
+</div>
+<div class="toast" id="toast">Session card copied</div>
+
+<script type="module">
+const $=i=>document.getElementById(i);
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WEATHER='https://claude.ai/artifact/T1T5qJpZgFsvEsK89aEidb';
+const GRADES=[['A','A — clean'],['B','B — ok'],['C','C — sloppy']];
+
+const SPRING={
+  id:'spring', eyebrow:'Off the grid → locked in', title:'Springboard', progress:'Locked in',
+  sub:"Don't cold-start into live ticks. Ramp wide → narrow, same order every time, until just running it flips you on.",
+  mantra:'cue → body → wide → narrow → plan → go · ~12–15 min',
+  steps:[
+    {t:'The cue',time:'10 sec',d:'One consistent trigger that means "shifting modes now" — close the phone, same drink, same track, sit the same way. Consistency beats content; the cue itself starts flipping the switch.'},
+    {t:'Body first',time:'2 min',d:'State follows body. A few slow breaths, roll the shoulders, sit up, water. A sluggish body won\'t hand you a sharp mind.'},
+    {t:'Go wide — read the weather',time:'3–5 min',d:'Open the Weather Map and re-orient: what\'s the regime, where are the big levers, is the mood agreeing with the plumbing? Don\'t trade — just warm the engine, top-down.',link:['Open Weather Map',WEATHER]},
+    {t:'Zoom in — your session',time:'3–5 min',d:'Narrow to what you trade: charts, key levels, structure, and today\'s calendar — any print or Fed event that changes the game?'},
+    {t:'Reconnect to the plan',time:'2 min',d:'What am I hunting today? What\'s my risk — working base, C / B / A? What would make me NOT trade? Set conviction and size before emotion gets a vote.'},
+  ],
+  gate:{title:'Go / No-Go',time:'30 sec',
+    deReady:'Honest gate: clear-headed, rested enough, not tilted or rushed?',
+    deWait:'Honest gate: clear-headed, rested enough, not tilted or rushed? Finish the five steps first.',
+    yes:'Green — engage', no:'Not green',
+    fbYes:'<b>Locked in.</b> Trade your plan, hold your risk, let your tested edge do the work.',
+    fbNo:'<b>No forced starts.</b> Go lighter — smaller size or observe-only — or sit this one out. That restraint is part of the edge.'},
+  resetLabel:'Start over',
+  note:'<b>Clean endings make clean starts.</b> When the session\'s done, come back here and run Splashdown.'
+};
+const SPLASH={
+  id:'splash', eyebrow:'Locked in → stepped off', title:'Splashdown', progress:'Stepped off',
+  sub:"Don't just walk away from live ticks. Come down in order, every time — close it clean so the tape doesn't follow you out the door, and so tomorrow starts sharp.",
+  mantra:'flat → grade → log → lesson → body → gone · ~10 min',
+  steps:[
+    {t:'Flatten & flag it',time:'1 min',d:'Positions closed, resting orders cancelled, platform squared. The session is over — no "just one more." Marking it done is the hard stop that protects tomorrow.'},
+    {t:'Grade the process',time:'1 min',d:'Separate how you traded from what you made. Did you follow your rules, your sizing, your plan, your stop-gates? Grade that — not the number at the bottom.',grade:true},
+    {t:'Log the tape',time:'3 min',d:'While it\'s fresh: which setups you took, whether the environment read matched what actually happened, and your best and worst decision of the day. This is the data about you that compounds.',field:{key:'notes',ph:'Setups taken · read vs. reality · best decision · worst decision…'}},
+    {t:'One lesson',time:'2 min',d:'One thing to keep doing. One thing to fix. Just one each — more than that and none of it sticks.',twin:true},
+    {t:'Body down',time:'2 min',d:'Discharge the charge. Stand up, one long breath all the way out, unclench the jaw and the hands, step back from the screen. Don\'t carry the tape\'s adrenaline into your night.'},
+  ],
+  gate:{title:'Step off',time:'30 sec',
+    deReady:'Final honest gate: logged it straight — the ugly parts too — and leaving it all at the desk?',
+    deWait:'Final honest gate: logged it straight — the ugly parts too — and leaving it all at the desk? Finish the five steps first.',
+    yes:'Sealed — desk is off', no:'Not yet',
+    fbYes:'<b>Closed clean.</b> The off-the-grid time is what lets you come back sharp. Hand the day back to your life.',
+    fbNo:'<b>Something\'s unfinished</b> — a trade un-logged, or a feeling you\'re carrying out the door. Close it before you go.'},
+  card:true, resetLabel:'New session',
+  note:'<b>The grade is the process, never the P&L.</b> A red day traded clean is a win; a green day traded sloppy is a loss.'
+};
+
+function Ritual(cfg){
+  const S={done:cfg.steps.map(()=>false), decision:null, grade:null, notes:'', keep:'', fix:''};
+  const el=document.createElement('section');
+  el.className='view ritual'; el.id='view-'+cfg.id; el.hidden=true;
+  el.innerHTML=`
+    <div class="rhead"><button class="back" aria-label="Back to home">←</button>
+      <div><div class="eyebrow">${cfg.eyebrow}</div><h1>${cfg.title}</h1></div></div>
+    <p class="sub">${cfg.sub}</p>
+    <div class="mantra">${cfg.mantra}</div>
+    <div class="prog"><div class="bar"><div class="fill"></div></div><div class="lab"></div></div>
+    <div class="steps"></div>
+    <section class="gate">
+      <div class="gh"><h2>${cfg.gate.title}</h2><span class="time">${cfg.gate.time}</span></div>
+      <p class="gde">${cfg.gate.deWait}</p>
+      <div class="gbtns">
+        <button class="gbtn green" data-go="1" disabled>${cfg.gate.yes}</button>
+        <button class="gbtn red" data-go="0" disabled>${cfg.gate.no}</button>
+      </div>
+      <div class="gfb-wrap"></div>
+    </section>
+    <div class="foot">
+      ${cfg.card?'<button class="card">Copy session card</button>':''}
+      <button class="reset">${cfg.resetLabel}</button>
+      <div class="note">${cfg.note}</div>
+    </div>`;
+  const q=s=>el.querySelector(s);
+  const stepsEl=q('.steps'), gateEl=q('.gate'), fillEl=q('.fill'), labEl=q('.lab'), gfbEl=q('.gfb-wrap');
+
+  function stepInner(s,i){
+    let ex='';
+    if(s.link) ex=`<a class="lk" href="${s.link[1]}" target="_blank" rel="noopener">${s.link[0]} ↗</a>`;
+    if(s.grade) ex=`<div class="grade">${GRADES.map(([k,l])=>`<div class="gp${S.grade===k?' on':''}" data-g="${k}">${l}</div>`).join('')}</div>`;
+    if(s.field) ex=`<textarea class="fld" data-k="${s.field.key}" placeholder="${s.field.ph}">${esc(S.notes)}</textarea>`;
+    if(s.twin) ex=`<span class="flbl">Keep doing</span><input class="fld" data-k="keep" placeholder="The one thing that worked…" value="${esc(S.keep)}">
+                   <span class="flbl">Fix next time</span><input class="fld" data-k="fix" placeholder="The one thing to change…" value="${esc(S.fix)}">`;
+    return `<div class="box">${S.done[i]?'✓':i+1}</div>
+      <div class="bd"><div class="top"><span class="ti">${s.t}</span><span class="time">${s.time}</span></div>
+        <p class="de">${s.d}</p>${ex}</div>`;
+  }
+  function render(){
+    stepsEl.innerHTML=cfg.steps.map((s,i)=>`<div class="step${S.done[i]?' done':''}" data-i="${i}" tabindex="0" role="checkbox" aria-checked="${S.done[i]}">${stepInner(s,i)}</div>`).join('');
+    const n=S.done.filter(Boolean).length, total=cfg.steps.length, ready=n===total;
+    fillEl.style.width=(n/total*100)+'%';
+    labEl.textContent=`${cfg.progress} ${n} / ${total}`;
+    gateEl.classList.toggle('ready',ready);
+    gateEl.querySelectorAll('.gbtn').forEach(b=>b.disabled=!ready);
+    q('.gde').textContent = ready?cfg.gate.deReady:cfg.gate.deWait;
+    gfbEl.innerHTML = S.decision===1?`<div class="gfb">${cfg.gate.fbYes}</div>`
+                    : S.decision===0?`<div class="gfb red">${cfg.gate.fbNo}</div>` : '';
+    snap();
+  }
+  function toggle(i){ S.done[i]=!S.done[i]; if(!S.done.every(Boolean)) S.decision=null; render(); }
+
+  stepsEl.addEventListener('click',e=>{
+    const gp=e.target.closest('.gp');
+    if(gp){ S.grade = S.grade===gp.dataset.g ? null : gp.dataset.g; render(); return; }
+    if(e.target.closest('textarea,input,a,.grade')) return;
+    const st=e.target.closest('.step'); if(st) toggle(+st.dataset.i);
+  });
+  stepsEl.addEventListener('keydown',e=>{const st=e.target.closest('.step'); if(st&&st===e.target&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(+st.dataset.i);}});
+  stepsEl.addEventListener('input',e=>{const t=e.target.closest('[data-k]'); if(!t)return; S[t.dataset.k]=t.value; snap();});
+  gateEl.addEventListener('click',e=>{const b=e.target.closest('.gbtn'); if(b&&!b.disabled){S.decision=+b.dataset.go; render();}});
+  q('.reset').addEventListener('click',()=>{S.done=cfg.steps.map(()=>false);S.decision=null;S.grade=null;S.notes='';S.keep='';S.fix='';render();});
+  q('.back').addEventListener('click',()=>show('home'));
+  if(cfg.card) q('.card').addEventListener('click',async()=>{
+    const d=new Date().toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+    const txt=`SPLASHDOWN — ${d}\nProcess grade: ${S.grade||'—'}\nLog: ${S.notes||'—'}\nKeep: ${S.keep||'—'}\nFix: ${S.fix||'—'}`;
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(_){ const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); }
+    const el2=$("toast"); el2.classList.add('show'); setTimeout(()=>el2.classList.remove('show'),1500);
+  });
+
+  return {
+    el, render,
+    data:()=>({done:S.done,decision:S.decision,grade:S.grade,notes:S.notes,keep:S.keep,fix:S.fix}),
+    restore:d=>{ if(!d)return;
+      if(Array.isArray(d.done)&&d.done.length===cfg.steps.length)S.done=d.done.map(Boolean);
+      S.decision=(d.decision===0||d.decision===1)?d.decision:null;
+      S.grade=['A','B','C'].includes(d.grade)?d.grade:null;
+      S.notes=typeof d.notes==='string'?d.notes:''; S.keep=typeof d.keep==='string'?d.keep:''; S.fix=typeof d.fix==='string'?d.fix:'';
+    }
+  };
+}
+
+const R={spring:Ritual(SPRING), splash:Ritual(SPLASH)};
+$("app").append(R.spring.el, R.splash.el);
+let view='home';
+function show(v){
+  view=v;
+  $("home").hidden = v!=='home';
+  R.spring.el.hidden = v!=='spring';
+  R.splash.el.hidden = v!=='splash';
+  if(v!=='home') window.scrollTo(0,0);
+  snap();
+}
+document.querySelectorAll('#home .mode').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+
+function snap(){try{window.claude?.hot?.snapshot?.(()=>({view,spring:R.spring.data(),splash:R.splash.data()}));}catch(e){}}
+const boot=d=>{
+  if(d){ R.spring.restore(d.spring); R.splash.restore(d.splash); }
+  R.spring.render(); R.splash.render();
+  show(d&&['spring','splash','home'].includes(d.view)?d.view:'home');
+};
+if(window.claude?.hot?.ready){window.claude.hot.ready(boot);} else {boot(null);}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
